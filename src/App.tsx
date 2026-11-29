@@ -9,6 +9,7 @@ import OAuthError from './pages/oauth/error'
 import NotFound from './pages/not-found'
 import Profile from './pages/profile'
 import InfoPage from './pages/info'
+import Seo from './components/seo'
 import Toaster from './components/toast/toaster'
 import { toastRef } from './lib/toast'
 
@@ -17,18 +18,99 @@ const App = () => {
     <>
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/verify-email" element={<VerifyEmail />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/consent" element={<Consent />} />
-        <Route path="/oauth/error" element={<OAuthError />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Seo
+                title="Sign in"
+                description="Sign in to your Spurs account and continue to your apps."
+              />
+              <Login />
+            </>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <>
+              <Seo
+                title="Create account"
+                description="Create one secure Spurs account for every Spurs app."
+              />
+              <Signup />
+            </>
+          }
+        />
+        <Route
+          path="/verify-email"
+          element={
+            <>
+              <Seo title="Verify your email" noindex />
+              <VerifyEmail />
+            </>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <>
+              <Seo
+                title="Forgot password"
+                description="Request a link to reset your Spurs account password."
+              />
+              <ForgotPassword />
+            </>
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <>
+              <Seo title="Reset password" noindex />
+              <ResetPassword />
+            </>
+          }
+        />
+        <Route
+          path="/consent"
+          element={
+            <>
+              <Seo title="Authorize app" noindex />
+              <Consent />
+            </>
+          }
+        />
+        <Route
+          path="/oauth/error"
+          element={
+            <>
+              <Seo title="Authorization error" noindex />
+              <OAuthError />
+            </>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <>
+              <Seo title="My account" noindex />
+              <Profile />
+            </>
+          }
+        />
         <Route path="/terms" element={<InfoPage page="terms" />} />
         <Route path="/privacy" element={<InfoPage page="privacy" />} />
         <Route path="/help" element={<InfoPage page="help" />} />
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="*"
+          element={
+            <>
+              <Seo title="Page not found" noindex />
+              <NotFound />
+            </>
+          }
+        />
       </Routes>
 
       <Toaster ref={toastRef} />

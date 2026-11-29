@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /login
+Allow: /signup
+Allow: /forgot-password
+Allow: /terms
+Allow: /privacy
+Allow: /help
+Disallow: /api/
+Disallow: /profile
+Disallow: /consent
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /oauth/
+
+Sitemap: https://accounts-ruby-phi.vercel.app/sitemap.xml

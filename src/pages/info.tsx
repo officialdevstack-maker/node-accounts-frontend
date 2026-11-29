@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Seo from '../components/seo'
 
 const pages = {
   terms: {
@@ -21,15 +22,18 @@ const InfoPage = ({ page }: { page: InfoPageName }) => {
   const content = pages[page]
 
   return (
-    <main className="grid min-h-screen place-items-center bg-primary px-6">
-      <section className="card flex max-w-lg flex-col gap-4 p-8">
-        <h1 className="text-2xl font-semibold">{content.title}</h1>
-        <p className="text-sm leading-relaxed text-gray-600">{content.description}</p>
-        <Link to="/login" className="text-sm font-medium text-blue-600 hover:underline">
-          Back to sign in
-        </Link>
-      </section>
-    </main>
+    <>
+      <Seo title={content.title} description={content.description} noindex />
+      <main className="grid min-h-screen place-items-center bg-primary px-6">
+        <section className="card flex max-w-lg flex-col gap-4 p-8">
+          <h1 className="text-2xl font-semibold">{content.title}</h1>
+          <p className="text-sm leading-relaxed text-gray-600">{content.description}</p>
+          <Link to="/login" className="text-sm font-medium text-blue-600 hover:underline">
+            Back to sign in
+          </Link>
+        </section>
+      </main>
+    </>
   )
 }
 
