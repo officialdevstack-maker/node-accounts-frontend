@@ -12,4 +12,4 @@ Disallow: /verify-email
 Disallow: /reset-password
 Disallow: /oauth/
 
-Sitemap: https://accounts-ruby-phi.vercel.app/sitemap.xml
+Sitemap: https://accounts-gamma-peach.vercel.app/sitemap.xml
