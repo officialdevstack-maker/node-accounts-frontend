@@ -9,6 +9,7 @@ import OAuthError from './pages/oauth/error'
 import NotFound from './pages/not-found'
 import Profile from './pages/profile'
 import InfoPage from './pages/info'
+import StatePages from './pages/states'
 import Seo from './components/seo'
 import Toaster from './components/toast/toaster'
 import { toastRef } from './lib/toast'
@@ -102,6 +103,8 @@ const App = () => {
         <Route path="/terms" element={<InfoPage page="terms" />} />
         <Route path="/privacy" element={<InfoPage page="privacy" />} />
         <Route path="/help" element={<InfoPage page="help" />} />
+        <Route path="/states" element={<Navigate to="/states/empty" replace />} />
+        <Route path="/states/:state" element={<StatePages />} />
         <Route
           path="*"
           element={
