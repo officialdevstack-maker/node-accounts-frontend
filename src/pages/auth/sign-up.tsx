@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../../components/auth/layout'
 import BG from '../../assets/bg-2.jpg'
-import { getRedirectTarget } from '../../lib/auth'
+import { followRedirect, getRedirectTarget } from '../../lib/auth'
 import { useClientInfo } from '../../lib/useClientInfo'
 import { toast } from '../../lib/toast'
 
@@ -128,7 +128,7 @@ const Signup = () => {
 
       const email = form.email.trim()
       const payload: unknown = await res.json()
-      const codeSent =
+      const verification =
         typeof payload === 'object' &&
         payload !== null &&
         'data' in payload &&
@@ -136,9 +136,25 @@ const Signup = () => {
         payload.data !== null &&
         'verification' in payload.data &&
         typeof payload.data.verification === 'object' &&
-        payload.data.verification !== null &&
-        'sent' in payload.data.verification &&
-        payload.data.verification.sent === true
+        payload.data.verification !== null
+          ? payload.data.verification
+          : null
+      const verificationRequired =
+        verification !== null &&
+        'required' in verification &&
+        typeof verification.required === 'boolean'
+          ? verification.required
+          : true
+      const codeSent =
+        verification !== null &&
+        'sent' in verification &&
+        verification.sent === true
+
+      if (!verificationRequired) {
+        toast.success('Your account is ready to use.', { title: 'Account created' })
+        followRedirect(getRedirectTarget(search), navigate)
+        return
+      }
 
       if (codeSent) {
         toast.success('We sent a 6-digit code to your email.', { title: 'Account created' })
